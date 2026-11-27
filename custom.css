@@ -1,0 +1,166 @@
+/* Custom Styling for UI 3.0 Media Pembelajaran K3 Staff Kitchen */
+
+/* Hotspot Base */
+.hotspot-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* 3D Flip Card Styles for Slide 7 */
+.flip-card-container {
+    perspective: 1200px;
+}
+
+.flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1), box-shadow 0.3s ease;
+    cursor: pointer;
+    border-radius: 1.25rem;
+}
+
+.flip-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.flip-card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flip-card-front {
+    z-index: 2;
+    transform: rotateY(0deg);
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+/* Pulsating Animation for Interactive Hotspots */
+@keyframes pulse-border {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4));
+    }
+    50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.85));
+    }
+}
+
+.hazard-spot {
+    animation: pulse-border 1.6s infinite ease-in-out;
+}
+
+/* Slide 22 Hazard Card Hover & Active Glow */
+.hazard-menu-card {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hazard-menu-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    filter: drop-shadow(0 8px 16px rgba(46, 125, 91, 0.4));
+}
+
+/* Certificate Luxury Border & Elements */
+.cert-gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+}
+
+.cert-border-gold {
+    border-image: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 1;
+}
+
+/* Certificate Guilloche Watermark Pattern */
+.cert-guilloche-bg {
+    background-color: #fdfbf7;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 60%),
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.02) 0px, rgba(212, 175, 55, 0.02) 2px, transparent 2px, transparent 12px),
+        repeating-linear-gradient(-45deg, rgba(46, 125, 91, 0.02) 0px, rgba(46, 125, 91, 0.02) 2px, transparent 2px, transparent 12px);
+}
+
+/* Gold Embossed Seal */
+.cert-seal {
+    background: radial-gradient(circle, #ffe28a 0%, #d4af37 55%, #996515 100%);
+    box-shadow: 0 4px 14px rgba(153, 101, 21, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Print Optimization for Full A4 Landscape Certificate */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    
+    html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+    
+    header, footer, #quick-jump-select, #active-slide-img, #modal-info-popup, .no-print, button {
+        display: none !important;
+    }
+    
+    #media-viewport {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        aspect-ratio: auto !important;
+        background: white !important;
+        overflow: visible !important;
+        position: static !important;
+    }
+    
+    .slide-layer:not(#layer-slide-68) {
+        display: none !important;
+    }
+
+    #layer-slide-68 {
+        display: flex !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: white !important;
+        z-index: 999999 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    #slide68-certificate-paper, #modal-certificate-paper {
+        display: flex !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 1.2cm !important;
+        margin: 0 !important;
+    }
+}
